@@ -1,0 +1,59 @@
+statements  : NEWLINE* statement (NEWLINE+ statement)* NEWLINE*
+
+statement		: KEYWORD:SEND expr?
+						: KEYWORD:SKIP
+						: KEYWORD:BYE
+						: expr
+
+expr        : KEYWORD:POCKET IDENTIFIER EQ expr
+            : comp-expr ((KEYWORD:ALSO|KEYWORD:EITHER) comp-expr)*
+
+comp-expr   : NO comp-expr
+            : arith-expr ((EE|LT|GT|LTE|GTE) arith-expr)*
+
+arith-expr  :	term ((PLUS|MINUS) term)*
+
+term        : factor ((MUL|DIV) factor)*
+
+factor      : (PLUS|MINUS) factor
+            : power
+
+power       : call (POW factor)*
+
+call        : atom (LPAREN (expr (COMMA expr)*)? RPAREN)?
+
+atom        : INT|FLOAT|STRING|IDENTIFIER
+            : LPAREN expr RPAREN
+            : list-expr
+            : if-expr
+            : for-expr
+            : while-expr
+            : func-def
+
+list-expr   : LSQUARE (expr (COMMA expr)*)? RSQUARE
+
+if-expr     : KEYWORD:CHECK expr KEYWORD:THEN
+              (statement if-expr-b|if-expr-c?)
+            | (NEWLINE statements KEYWORD:FINISH|if-expr-b|if-expr-c)
+
+if-expr-b   : KEYWORD:HOWEVER expr KEYWORD:THEN
+              (statement if-expr-b|if-expr-c?)
+            | (NEWLINE statements KEYWORD:FINISH|if-expr-b|if-expr-c)
+
+if-expr-c   : KEYWORD:OTHERWISE
+              statement
+            | (NEWLINE statements KEYWORD:FINISH)
+
+for-expr    : KEYWORD:REPEAT IDENTIFIER EQ expr KEYWORD:TO expr 
+              (KEYWORD:STEP expr)? KEYWORD:THEN
+              statement
+            | (NEWLINE statements KEYWORD:FINISH)
+
+while-expr  : KEYWORD:KEEP expr KEYWORD:THEN
+              statement
+            | (NEWLINE statements KEYWORD:FINISH)
+
+func-def    : KEYWORD:TASK IDENTIFIER?
+              LPAREN (IDENTIFIER (COMMA IDENTIFIER)*)? RPAREN
+              (ARROW expr)
+            | (NEWLINE statements KEYWORD:FINISH)
