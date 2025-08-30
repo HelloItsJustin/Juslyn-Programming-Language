@@ -1,0 +1,18 @@
+# Functions and Lists Demo
+# 👉 Run with : RUN("FunctionsLists.juslyn")
+TASK factorial(n)
+  CHECK n == 0 THEN
+    SEND 1;
+  OTHERWISE
+    SEND n * factorial(n - 1);
+  FINISH;
+FINISH;
+PRINT("Factorial of 5 = ");
+PRINT(factorial(5));
+POCKET numbers = [1, 2, 3];
+APPEND(numbers, 4);
+PRINT("Numbers list: ");
+PRINT(numbers);
+PRINT("Length of numbers = ");
+PRINT(LEN(numbers));
+
