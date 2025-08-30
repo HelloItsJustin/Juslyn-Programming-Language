@@ -1,0 +1,3 @@
+# Hello World in Juslyn
+# 👉 Run with : RUN("HelloWorld.juslyn")
+PRINT("Hello, World!");
