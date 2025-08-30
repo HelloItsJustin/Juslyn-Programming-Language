@@ -1,0 +1,18 @@
+# Variables and Math Demo
+# 👉 Run with : RUN("Math.juslyn")
+POCKET a = 10;
+POCKET b = 5;
+PRINT("a = ");
+PRINT(a);
+PRINT("b = ");
+PRINT(b);
+PRINT("a + b = ");
+PRINT(a + b);
+PRINT("a - b = ");
+PRINT(a - b);
+PRINT("a * b = ");
+PRINT(a * b);
+PRINT("a / b = ");
+PRINT(a / b);
+PRINT("a power b = ");
+PRINT(a ~ b);
