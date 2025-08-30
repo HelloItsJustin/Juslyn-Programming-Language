@@ -1,0 +1,30 @@
+# Tower Of Hanoi in Juslyn
+# 👉 Run with : RUN("Hardcore.juslyn")
+TASK hanoi(n, from, to, aux)
+  CHECK n == 1 THEN
+    PRINT("Move disk 1 from");
+    PRINT(from);
+    PRINT("to");
+    PRINT(to);
+    SEND 0;
+  FINISH;
+
+  hanoi(n - 1, from, aux, to);
+
+  PRINT("Move disk");
+  PRINT(n);
+  PRINT("from");
+  PRINT(from);
+  PRINT("to");
+  PRINT(to);
+
+  hanoi(n - 1, aux, to, from);
+
+  SEND 0;
+FINISH;
+
+POCKET disks = 3;
+PRINT("Tower of Hanoi with");
+PRINT(disks);
+PRINT("disks:");
+hanoi(disks, "A", "C", "B");
