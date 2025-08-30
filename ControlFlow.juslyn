@@ -1,0 +1,15 @@
+# Conditions and Loops Demo
+# 👉 Run with : RUN("ControlFlow.juslyn")
+POCKET x = 7;
+CHECK x ALSO 1 THEN
+  PRINT("x is non-zero (truthy)");
+FINISH;
+CHECK x < 10 THEN
+  PRINT("x is less than 10");
+OTHERWISE
+  PRINT("x is greater or equal to 10");
+FINISH;
+PRINT("Counting from 1 to 5:");
+REPEAT i = 1 TO 6 STEP 1 THEN
+  PRINT(i);
+FINISH;
